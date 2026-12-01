@@ -6,5 +6,15 @@ if ! command -v uv >/dev/null 2>&1; then
   exit 1
 fi
 
+# Agent skills, prompts, and the adapter generator live in kalambet/skills;
+# harnesses read them through ~/.agents.
+skills_dir="$HOME/Developer/src/github.com/kalambet/skills"
+if [ ! -d "$skills_dir/.git" ]; then
+  git clone https://github.com/kalambet/skills.git "$skills_dir"
+fi
+if [ ! -e "$HOME/.agents" ]; then
+  ln -s Developer/src/github.com/kalambet/skills "$HOME/.agents"
+fi
+
 "$HOME/.agents/scripts/sync-adapters.sh" --apply
 "$HOME/.agents/scripts/verify-setup.sh"
