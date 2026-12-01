@@ -1,4 +1,0 @@
-Use the `research` skill for the following request. Perform only the Research
-phase, write `research.md`, and stop for review.
-
-$ARGUMENTS

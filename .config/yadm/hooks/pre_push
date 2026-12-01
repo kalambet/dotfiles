@@ -1,4 +1,0 @@
-#!/bin/sh
-set -eu
-
-exec "$HOME/.agents/scripts/sync-adapters.sh" --check
